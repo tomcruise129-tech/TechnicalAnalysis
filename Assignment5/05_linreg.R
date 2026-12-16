@@ -1,0 +1,40 @@
+# Usman Cheema | BDA400 | Assignment 5
+# Linear Regression (linreg)
+# Follows the indices and calculations in the assignment pseudocode.
+
+linreg <- function(regressionSource, regressionLength, regressionOffset) {
+  n <- length(regressionSource)
+
+  if (!is.numeric(regressionSource)) stop("regressionSource must be numeric")
+  if (regressionLength > n) stop("regressionLength cannot be greater than the number of elements in regressionSource")
+  if (regressionLength < 2) stop("regressionLength must be at least 2")
+  if (regressionOffset < 0) stop("regressionOffset cannot be negative")
+  if (regressionOffset >= regressionLength) stop("regressionOffset must be less than regressionLength")
+
+  start_index <- n - regressionLength - regressionOffset + 1
+  end_index <- n - regressionOffset
+  source_subset <- regressionSource[start_index:end_index]
+  index_values <- 1:length(source_subset)
+  sum_index <- sum(index_values)
+  sum_source <- sum(source_subset)
+  mean_index <- sum_index / length(index_values)
+  mean_source <- sum_source / length(source_subset)
+
+  numerator <- sum((index_values - mean_index) * (source_subset - mean_source))
+  denominator <- sum((index_values - mean_index)^2)
+
+  slope <- numerator / denominator
+  intercept <- mean_source - slope * mean_index
+  predicted_values <- slope * index_values + intercept
+
+  result <- list(
+    slope = slope,
+    intercept = intercept,
+    predicted_values = predicted_values
+  )
+  return(result)
+}
+
+# Simple test
+sample_data <- c(10, 12, 15, 20, 18, 22, 25, 24, 21)
+print(linreg(sample_data, regressionLength = 5, regressionOffset = 0))
